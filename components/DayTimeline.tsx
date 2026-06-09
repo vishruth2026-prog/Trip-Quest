@@ -55,27 +55,26 @@ export default function DayTimeline({ trip, setTrip, activeDayIndex, setActiveDa
           const isCurrent = typeof day._currentIndex === 'number' && i === day._currentIndex
           const isNext = typeof day._nextIndex === 'number' && i === day._nextIndex
           return (
-          <div key={i} className={`card ${isCurrent? 'ring-1 ring-blue-400 bg-slate-800': isNext? 'border-l-4 border-blue-500 bg-slate-800':''}`}>
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="font-semibold">{p.name || p.display_name}</div>
-                <div className="text-sm text-slate-400">{p.category} • {p.arrival} • Stay: {p.duration}</div>
+            <div key={i} className={`card ${isCurrent ? 'ring-1 ring-blue-400 bg-slate-800' : isNext ? 'border-l-4 border-blue-500 bg-slate-800' : ''}`}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="font-semibold">{p.name || p.display_name}</div>
+                  <div className="text-sm text-slate-400">{p.category} • {p.arrival} • Stay: {p.duration}</div>
+                </div>
+                <div className="text-sm text-slate-400">
+                  {p.travel ? `${(p.travel.distance/1000).toFixed(1)} km • ${Math.round(p.travel.duration/60)} min from previous` : ''}
+                </div>
               </div>
-              <div className="text-sm text-slate-400">
-                {p.travel ? `${(p.travel.distance/1000).toFixed(1)} km • ${Math.round(p.travel.duration/60)} min from previous` : ''}
-              </div>
+              {isNext && (
+                <div className="mt-2 flex gap-2">
+                  <button className="px-2 py-1 bg-slate-700 rounded" onClick={() => handleDelay(i, 15)}>Delay 15m</button>
+                  <button className="px-2 py-1 bg-slate-700 rounded" onClick={() => handleDelay(i, 30)}>Delay 30m</button>
+                  <button className="px-2 py-1 bg-red-600 rounded" onClick={() => { if (confirm('Skip this place?')) handleSkip(i) }}>Skip</button>
+                </div>
+              )}
             </div>
-            {isNext && (
-              <div className="mt-2 flex gap-2">
-                <button className="px-2 py-1 bg-slate-700 rounded" onClick={()=>handleDelay(i,15)}>Delay 15m</button>
-                <button className="px-2 py-1 bg-slate-700 rounded" onClick={()=>handleDelay(i,30)}>Delay 30m</button>
-                <button className="px-2 py-1 bg-red-600 rounded" onClick={()=>{ if(confirm('Skip this place?')) handleSkip(i) }}>Skip</button>
-              </div>
-            )}
-          </div>
-        )})}
-          </div>
-        ))}
+          )
+        })}
       </div>
 
       <AddLocationModal open={modalOpen} onClose={()=>setModalOpen(false)} onSave={addPlace} />

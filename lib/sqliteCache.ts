@@ -4,7 +4,7 @@ let db: any = null
 
 async function init() {
   if (db) return db
-  const SQL = await initSqlJs({ locateFile: (file) => '/sql-wasm.wasm' })
+  const SQL = await initSqlJs({ locateFile: (file: string) => '/sql-wasm.wasm' })
   db = new SQL.Database()
   db.run("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);")
   return db

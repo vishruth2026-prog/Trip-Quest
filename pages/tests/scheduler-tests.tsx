@@ -87,7 +87,7 @@ export default function SchedulerTests() {
       // check that travel durations changed for impacted legs
       const origTravel = calc.places.map((p:any)=>p.travel?.duration||0)
       const newTravel = reordCalc.places.map((p:any)=>p.travel?.duration||0)
-      const travelChanged = origTravel.some((v,i)=>Math.abs((v||0)-(newTravel[i]||0))>0)
+      const travelChanged = origTravel.some((v: number, i: number) => Math.abs((v||0)-(newTravel[i]||0))>0)
       res.push(travelChanged ? 'Reorder travel recalc: PASS' : 'Reorder travel recalc: FAIL')
 
       // Test current-position detection: set now between arrivals to pinpoint index
